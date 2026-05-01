@@ -13,6 +13,13 @@ $categorias = [
 
 $categoriaEscolha = $_GET['categoria'] ?? 'tudo';
 
+$cont =0;
+foreach($itens as $produto){
+    if ($categoriaEscolha == 'tudo' || $categoriaEscolha == $produto['categoria']){
+        $cont = $cont + 1;
+    }
+}
+
 ?>
 
 
@@ -51,8 +58,37 @@ $categoriaEscolha = $_GET['categoria'] ?? 'tudo';
         </div>
                 
         <!--Exibição dos produtos--> 
+    <h2 class="text-center mt-5">Produtos</h2>
+        <p class="text-muted"><?=$cont?> produtos</p>
 
-        
+        <div class="row g-4">
+            <?php foreach ($itens as $produto) { ?>
+                <?php if ($categoriaEscolha == 'tudo' || $categoriaEscolha == $produto['categoria']) { ?>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+
+                        <div class="card h-100 text-center border-0" >
+                            <div class="card-body"> 
+
+                                <a href="detalhes.php?id=<?=$produto['id']?>" class="text-decoration-none text-dark">
+                                    <img 
+                                        src=<?= $produto['imagem'] ?> 
+                                        alt="img" 
+                                        width="200" height="268"
+                                    >
+                                    <h5><?= $produto['nome'] ?></h5>
+                                    <h4>R$ <?=number_format($produto['valor'], 2, ',', '.'); ?></h4>
+                                    <p>Estoque: <?=$produto['disponibilidade']?></p>
+                                </a>
+
+                            </div> 
+                        </div>
+                    </div>
+
+                <?php } ?>
+            <?php } ?>
+        </div>
+       
     </div> 
                 
  <?php //require('footer.php'); ?>
