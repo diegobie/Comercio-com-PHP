@@ -1,11 +1,10 @@
-<!-- vai ter o cabeçalho -->
 
-
-
-<?= include('dados.php') ?>
+<?= include('dados.php'), 
+    require('header.php')?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+   
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
@@ -20,20 +19,36 @@
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="index.php">Voltar</a></li>
-                    <li class="breadcrumb-item active"><?=$produto['nome']; ?></li>
+                    <li class="breadcrumb-item active"><?=htmlspecialchars($produto['nome']); ?></li>
                 </ol>
             </nav>
 
             <h1><?=$produto['nome']; ?></h1>
             <h3 class="text-success">R$ <?=number_format($produto['valor'], 2, ',', '.'); ?></h3>
-            <p class="mt-4"><?=$produto['descricao']; ?></p>
+            <p class="mt-4"><?= htmlspecialchars($produto['descricao']) ; ?></p>
             
-    
+            <div class="container mt-5" style="max-width: 600px;">
+                <div class="card shadow-sm p-4">
+                    <h2>Comprar item:</h2>
 
-            <button class="btn btn-primary btn-lg">Adicionar ao Carrinho</button>
+                    <form action="dados.php" method="post">
+                        <div class="mb-3">
+                            <label class="form-label" id="nome" name="nome">Nome completo:</label>
+                            <input type="text" placeholder="Nome" id="nome" name="nome" required maxlength="80" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" id="quantidade" name="quantidade">Quantidade:</label>
+                            <input type="number" id="quantidade" name="quantidade" required min="0" max="<?=$produto['disponibilidade']?>" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <a href="confirmacao.php"><button class="btn btn-primary btn-lg">Adicionar ao Carrinho</button></a>
+                        </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
 </body>
+<?= require('footer.php') ?>
 </html>
