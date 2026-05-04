@@ -31,7 +31,12 @@
                 <div class="card shadow-sm p-4">
                     <h2>Comprar item:</h2>
 
-                    <form action="dados.php" method="post">
+                    <form action="confirmacao.php" method="post">
+
+                    <!-- Campos ocultos para enviar os dados do produto -->
+                        <input type="hidden" name="produto" value="<?= htmlspecialchars($produto['nome']) ?>">
+                        <input type="hidden" name="valor" value="<?= $produto['valor'] ?>">
+
                         <div class="mb-3">
                             <label class="form-label" id="nome" name="nome">Nome completo:</label>
                             <input type="text" placeholder="Nome" id="nome" name="nome" required maxlength="80" class="form-control">

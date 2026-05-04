@@ -1,8 +1,8 @@
 <?php
-$nome = $_GET['cliente'];
-$produto = $_GET['nome'];
-$valor = $_GET['valor'];
-$quantidade = $_GET['quantidade'];
+$nome = $_POST['nome'];
+$produto = $_POST['produto'];
+$valor = $_POST['valor'];
+$quantidade = $_POST['quantidade'];
 
 $total = $valor * $quantidade;
 
