@@ -47,33 +47,4 @@
     © 2026 TechStore - Disciplina de Apicações para Web 2
 </footer>
 
-<style>
-    body {
-        margin: 0;
-    }
-    .bi {
-        font-size: 2rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        
-        width: 60px;
-        height: 60px;
-        
-        border-radius: 50%;
-        background-color: white;
-        color: black;
-        border: 2px solid black;
-        
-        margin-bottom: 10px;
-        transition: 0.1s;
-    }
-    /* quando passar o mouse no bloco */
-    .text-center:hover .bi {
-        background-color: black;
-        color: white;
-        transform: scale(1.1);
-    }
-</style>
-
 </html>

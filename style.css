@@ -1,0 +1,66 @@
+.img-produto-custom {
+    border-radius: 30px;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    transition: transform 0.3s ease;
+}
+
+.img-produto-custom:hover {
+    transform: scale(1.02);
+}
+
+.card {
+    border: none;
+    border-radius: 20px;
+    background-color: white;
+}
+
+.btn-custom {
+    background-color: #f06292;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-custom:hover  {
+    background-color: #ad1457;
+    color: white;
+    transition: 0.3s;
+
+}
+
+.breadcrumb-item a {
+    color: #f06292;
+    text-decoration: none;
+}
+
+.valor, .subtitulo {
+    color: #ad1457;
+}
+
+.bi {
+    font-size: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+    background-color: white;
+    color: black;
+    border: 2px solid black;
+
+    margin-bottom: 10px;
+    transition: 0.1s;
+}
+
+/* quando passar o mouse no bloco */
+.text-center:hover .bi {
+    background-color: black;
+    color: white;
+    transform: scale(1.1);
+}

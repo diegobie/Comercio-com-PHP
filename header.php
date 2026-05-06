@@ -1,62 +1,41 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <title>Loja de Roupas</title>
-    <style>
-        body {
-            background-color: #fff5f7; 
-            color: #4a4a4a;
-        }
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <title>Loja de Roupas</title>
+    </head>
 
-        
-        .img-produto-custom {
-            border-radius: 30px;
-            box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
-            transition: transform 0.3s ease;
-        }
+    <body>
+        <nav class="navbar" style="background-color: #f06292;">
+            <div class="container d-flex align-items-center py-2">
 
-        .img-produto-custom:hover {
-            transform: scale(1.02);
-        }
+                <div class="d-flex align-items-center gap-3">
+                    <img src="img/do-utilizador.png" alt="">
+                    <img src="img/carrinho-de-compras.png" alt="">
+                </div>
 
-        .card {
-            border: none;
-            border-radius: 20px;
-            background-color: white;
-        }
+                <div class="mx-auto">
+                    <a class="text-decoration-none text-dark" href="index.php">
+                        <strong>
+                            <h2 class="fw-bold">DILUSO</h2>
+                        </strong> 
+                    </a>
+                </div>
+                
+                <form method="$_GET" action="index.php" class="d-flex">
+                    <input class="form-control me-2" type="search" name="categoria" placeholder="Digite categoria">
+                    <button class="btn btn btn-outline-light" type="submit"> 
+                        <img src="img/lupa-de-detetive.png" alt="">
+                    </button>
+                </form>
+                <hr>
 
-        .btn-custom {
-            background-color:  #f06292;
-            border: none;
-            color: white;
-            padding: 12px 25px;
-            border-radius: 12px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .btn-custom:hover {
-            background-color: #ad1457;
-            color: white;
-            transition: 0.3s;
+            </div>
             
-        }
+        </nav>
 
-        .breadcrumb-item a {
-            color: #f06292;
-            text-decoration: none;
-        }
-
-        .valor {
-            color: #ad1457;
-        }
-    </style>
-</head>
-<body>
-    <h2 class = "text-center md-4">🚧 Header em Construção 🚧</h2>
-
-</body>
+    </body>
 </html>
