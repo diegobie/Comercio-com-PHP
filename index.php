@@ -8,7 +8,7 @@ $categorias = [
     ['id' => 'calças', 'nome' => "Calças", 'imagem' => "img/teste1x1.jpeg"],
     ['id' => 'vestidos', 'nome' => "Vestidos", 'imagem' => "img/teste1x1.jpeg"],
     ['id' => 'saias', 'nome' => "Saias", 'imagem' => "img/teste1x1.jpeg"],
-    ['id' => 'bermudas', 'nome' => "Bermudas", 'imagem' => "img/teste1x1.jpeg"]
+    ['id' => 'shorts', 'nome' => "Shorts", 'imagem' => "img/teste1x1.jpeg"]
 ];
 
 $categoriaEscolha = $_GET['categoria'] ?? 'tudo';
@@ -72,6 +72,7 @@ foreach($itens as $produto){
 
                                 <a href="detalhes.php?id=<?=$produto['id']?>" class="text-decoration-none text-dark">
                                     <img 
+                                        class="img-fluid img-produto-custom"
                                         src=<?= $produto['imagem'] ?> 
                                         alt="img" 
                                         width="200" height="268"

@@ -1,18 +1,11 @@
-
-<?= include('dados.php'), 
+<?php require('dados.php');
     require('header.php')?>
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-   
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+
 <body>
 
 <div class="container mt-5">
-    <div class="row">
-        <div class="col-md-6">
-            <img src="<?=$produto['imagem']; ?>" class="img-fluid rounded" alt="<?php echo $produto['nome']; ?>" >
+    <div class="row align-items-center"> <div class="col-md-6 mb-4">
+            <img src="<?=$produto['imagem']; ?>" class="img-fluid img-produto-custom" alt="<?php echo $produto['nome']; ?>" >
         </div>
 
         <div class="col-md-6">
@@ -23,31 +16,30 @@
                 </ol>
             </nav>
 
-            <h1><?=$produto['nome']; ?></h1>
-            <h3 class="text-success">R$ <?=number_format($produto['valor'], 2, ',', '.'); ?></h3>
-            <p class="mt-4"><?= htmlspecialchars($produto['descricao']) ; ?></p>
+            <h1 class="fw-bold"><?=htmlspecialchars($produto['nome']); ?></h1>
+            <h3 class="valor">R$ <?=number_format($produto['valor'], 2, ',', '.'); ?></h3>
+            <p class="mt-4 text-muted"><?= htmlspecialchars($produto['descricao']) ; ?></p>
             
-            <div class="container mt-5" style="max-width: 600px;">
-                <div class="card shadow-sm p-4">
-                    <h2>Comprar item:</h2>
+            <div class="mt-5">
+                <div class="card shadow p-4">
+                    <h2 class="h4 mb-4">Finalizar Compra</h2>
 
                     <form action="confirmacao.php" method="post">
-
-                    <!-- Campos ocultos para enviar os dados do produto -->
                         <input type="hidden" name="produto" value="<?= htmlspecialchars($produto['nome']) ?>">
                         <input type="hidden" name="valor" value="<?= $produto['valor'] ?>">
 
                         <div class="mb-3">
-                            <label class="form-label" id="nome" name="nome">Nome completo:</label>
-                            <input type="text" placeholder="Nome" id="nome" name="nome" required maxlength="80" class="form-control">
+                            <label class="form-label" for="nome_input">Nome completo:</label>
+                            <input type="text" id="nome_input" name="nome" required maxlength="80" class="form-control shadow-sm">
                         </div>
                         <div class="mb-3">
-                            <label class="form-label" id="quantidade" name="quantidade">Quantidade:</label>
-                            <input type="number" id="quantidade" name="quantidade" required min="0" max="<?=$produto['disponibilidade']?>" class="form-control">
+                            <label class="form-label" for="quantidade_input">Quantidade:</label>
+                            <input type="number" id="quantidade_input" name="quantidade" required min="1" max="<?=$produto['disponibilidade']?>" class="form-control shadow-sm">
                         </div>
-                        <div class="mb-3">
-                            <a href="confirmacao.php"><button class="btn btn-primary btn-lg">Adicionar ao Carrinho</button></a>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn-custom">Adicionar ao Carrinho</button>
                         </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -55,5 +47,5 @@
 </div>
 
 </body>
-<?= require('footer.php') ?>
+<?php require('footer.php') ?>
 </html>
