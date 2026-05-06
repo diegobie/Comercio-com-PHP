@@ -28,13 +28,13 @@ $data = $data . " ás " . $horario;
     <div class="container mt-5 mb-5">
         <div class="card shadow mb-5 mt-5">
             
-            <div class="card-header bg-success text-white text-center">
+            <div class="card-header text-white text-center">
                 <h4>Pedido Confirmado!</h4>
             </div>
 
             <div class="card-body">
 
-                <p>Olá, <strong><?= $nome ?></strong>!</p>
+                <p>Olá, <strong><?= htmlspecialchars($nome) ?></strong>!</p>
                 <p>Resumo do pedido gerado em <?= $data ?></p>
 
                 <hr>
@@ -45,15 +45,16 @@ $data = $data . " ás " . $horario;
 
                 <hr>
 
-                <h3 class="text-end text-success">
+                <h3 class="text-end valor">
                     Total: R$ <?= number_format($total, 2, ',', '.') ?>
                 </h3>
 
 
                 <div class="text-center">
-                    <a href="index.php" class="btn btn-primary">
+                    <a href="index.php" class="btn-custom">
                         Voltar ao início
                     </a>
+            
                 </div>
 
             </div>
