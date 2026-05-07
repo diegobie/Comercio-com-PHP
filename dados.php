@@ -17,6 +17,16 @@
         ['id'=> 14, 'nome'=> "Short Jeans", 'valor'=> 139.90, 'categoria'=> "shorts", 'disponibilidade'=> 18, 'descricao'=> "Short Jeans curto - cintura baixa", 'imagem'=>'img/short_jeans.jpg'],
         ['id'=> 15, 'nome'=> "Short Adidas", 'valor'=> 124.50, 'categoria'=> "shorts", 'disponibilidade'=> 23, 'descricao'=> "Short Adidas curto -Azul escuro", 'imagem'=>'img/short_adidas.jpg'],
     ];
+
+    $categorias = [
+        ['id' => 'tudo', 'nome' => "Todos"],
+        ['id' => 'blusas', 'nome' => "Blusas"],
+        ['id' => 'calças', 'nome' => "Calças"],
+        ['id' => 'vestidos', 'nome' => "Vestidos"],
+        ['id' => 'saias', 'nome' => "Saias"],
+        ['id' => 'shorts', 'nome' => "Shorts"]
+    ];
+
     $id = $_GET['id'] ?? 0; 
     $produto = $itens[$id];
  
