@@ -14,17 +14,8 @@ $data = $data . " ás " . $horario;
 
 ?>
 
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+<?php require('header.php'); ?>
 
-<?php require('header.php');
-?>
-
-<body class="bg-light">
     <div class="container mt-5 mb-5">
         <div class="card shadow mb-5 mt-5">
             
@@ -60,9 +51,5 @@ $data = $data . " ás " . $horario;
             </div>
         </div>
     </div>
-</body>
+
 <?php require('footer.php'); ?>
-
-
-
-</html>

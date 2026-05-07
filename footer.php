@@ -1,16 +1,3 @@
-<!DOCTYPE html>
-<html lang="">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <title>Saiba Mais</title>
-
-    
-
-</head>
-<body>
     <hr>
     <h4 class = "text-center mb-5">Entre em contato conosco</h4>    
     <div class="container">
@@ -44,7 +31,7 @@
 </body>
 
 <footer class="text-center py-3 mt-5 mb-4">
-    © 2026 TechStore - Disciplina de Apicações para Web 2
+    Disciplina de Aplicações para Web 2
 </footer>
 
 </html>

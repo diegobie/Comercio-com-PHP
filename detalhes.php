@@ -1,7 +1,5 @@
-<?php require('dados.php');
-    require('header.php')?>
-
-<body>
+<?php require('dados.php')?>
+<?php require('header.php')?>
 
 <div class="container mt-5">
     <div class="row align-items-center"> <div class="col-md-6 mb-4">
@@ -56,6 +54,4 @@
     </div>
 </div>
 
-</body>
 <?php require('footer.php') ?>
-</html>

@@ -68,3 +68,8 @@
 .card-header {
     background-color: #f06292 !important; 
 }
+
+.cartao-nao-achado {
+    max-width: 500px; 
+    background-color: #fff5f7;
+}
