@@ -21,6 +21,7 @@ function paginaNaoEncontrada(): void
 $rotas = [
     'listar'     => [ProdutosController::class, 'listar'],
     'filtrar'     => [ProdutosController::class, 'filtrar'],
+    'detalhes'     => [ProdutosController::class, 'detalhes'],
     // 'adicionar'  => [ProdutosController::class, 'adicionar'],
     // 'alternar'   => [ProdutosController::class, 'alternar'],
     'login'      => [AuthController::class, 'login'],

@@ -1,4 +1,3 @@
-<?php require('dados.php')?>
 <?php require('header.php')?>
 
 <div class="container mt-5">
@@ -28,20 +27,20 @@
 
                         <div class="mb-3">
                             <label class="form-label" for="nome_input">Nome completo:</label>
-                            <input type="text" id="nome_input" name="nome" required maxlength="80" class="form-control shadow-sm" <?php if($produto['disponibilidade']==0):
+                            <input type="text" id="nome_input" name="nome" required maxlength="80" class="form-control shadow-sm" <?php if($produto['estoque']==0):
                             ?>
                             disabled
                             <?php endif?>>
                         </div>
                         <div class="mb-3">
                             <label class="form-label" for="quantidade_input">Quantidade:</label>
-                            <input type="number" id="quantidade_input" name="quantidade" required min="1" max="<?=$produto['disponibilidade']?>" class="form-control shadow-sm" <?php if($produto['disponibilidade']==0):
+                            <input type="number" id="quantidade_input" name="quantidade" required min="1" max="<?=$produto['estoque']?>" class="form-control shadow-sm" <?php if($produto['estoque']==0):
                             ?>
                             disabled
                             <?php endif?>>
                         </div>
                         <div class="d-grid gap-2">
-                            <?php if($produto['disponibilidade']==0): ?>
+                            <?php if($produto['estoque']==0): ?>
                                 <button type="submit" class="btn-custom" disabled>Produto esgotado :(</button>
                             <?php else: ?>
                                 <button type="submit" class="btn-custom">Adicionar ao Carrinho</button>

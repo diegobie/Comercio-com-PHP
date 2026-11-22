@@ -105,7 +105,7 @@
 
                             <div class="card-body">
 
-                                <a href="detalhes.php?id=<?= $produto['id'] ?>" class="text-decoration-none text-dark">
+                                <a href="index.php?acao=detalhes&id_produto=<?= $produto['id'] ?>" class="text-decoration-none text-dark">
 
                                     <img
                                         class="img-produto-custom"

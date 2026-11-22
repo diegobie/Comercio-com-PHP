@@ -12,9 +12,9 @@ class ProdutosModel extends Model
 
     public function filtrar(string $categoria): array
     {
-         $sql = "SELECT id, nome, valor, estoque, imagem
-                FROM roupas
-                WHERE categoria= :categoria";
+         $sql = "SELECT * FROM roupas 
+                WHERE categoria= :categoria
+                ORDER BY estoque DESC";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute(['categoria' => $categoria]);
@@ -29,4 +29,15 @@ class ProdutosModel extends Model
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
+
+    public function getProduto(int $id): array
+    {
+        $sql = "SELECT * FROM roupas 
+                WHERE id = :id";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['id' => $id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
 }
