@@ -1,5 +1,10 @@
 <?php
-// Esta view recebe: $nome, $itens, $solicitacoes, $erro e $sucesso.
+    require('header.php');
+
+    $nome = $nome ?? '';
+    $erro = $erro ?? '';
+    $sucesso = $sucesso ?? '';
+
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -11,18 +16,11 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="bg-light">
-    <nav class="navbar mb-4" style="background-color: #f06292;">
-        <div class="container">
-            <a class="text-decoration-none text-dark" href="index.php">
-                <h2 class="fw-bold mb-0">DILUSO</h2>
-            </a>
-            <span>Olá, <?= htmlspecialchars($nome, ENT_QUOTES, 'UTF-8') ?>!</span>
-        </div>
-    </nav>
+
 
     <main class="container mb-5">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1 class="h3">Minhas solicitações</h1>
+            <h1 class="h3 mt-3">Minhas solicitações</h1>
             <a href="index.php?acao=sair" class="btn btn-outline-dark">Sair</a>
         </div>
 
@@ -96,6 +94,6 @@
             <?php endif; ?>
         </section>
     </main>
-
+ <?php require('footer.php'); ?>
 </body>
 </html>
