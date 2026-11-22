@@ -1,22 +1,39 @@
 <?php
 session_start();
 require_once __DIR__ . '/config/conexao.php';
-require_once __DIR__ . '/model/Model.php';
-require_once __DIR__ . '/model/UsuarioModel.php';
-require_once __DIR__ . '/controller/AuthController.php';
+
+spl_autoload_register(function (string $classe): void {
+    foreach (['model', 'controller'] as $pasta) {
+        $arquivo = __DIR__ . "/$pasta/$classe.php";
+        if (file_exists($arquivo)) {
+            require $arquivo;
+            return;
+        }
+    }
+});
+
 function paginaNaoEncontrada(): void
 {
     http_response_code(404);
     echo "Página não encontrada.";
 }
+
+$rotas = [
+    'listar'     => [ProdutosController::class, 'listar'],
+    // 'adicionar'  => [ProdutosController::class, 'adicionar'],
+    // 'alternar'   => [ProdutosController::class, 'alternar'],
+    'login'      => [AuthController::class, 'login'],
+    'autenticar' => [AuthController::class, 'autenticar'],
+    'sair'       => [AuthController::class, 'logout'],
+];
+
 $acao = $_GET['acao'] ?? 'listar';
-match($acao){
-    'listar' => (new LivroController($pdo))->listar(),
-    'adicionar' => (new LivroController($pdo))->adicionar(),
-    'alternar' => (new LivroController($pdo))->alternar(),
-    'login' => (new AuthController($pdo))->login(),
-    'autenticar' =>  (new AuthController($pdo))->autenticar(),
-    'sair' =>  (new AuthController($pdo))->logout(),
-    
-    default => paginaNaoEncontrada(),
-};
+
+if (!isset($rotas[$acao])) {
+    paginaNaoEncontrada();
+    exit;
+}
+
+[$classe, $metodo] = $rotas[$acao];   // separa o par em duas variáveis
+$controller = new $classe($pdo);      // cria SÓ o controller desta rota
+$controller->$metodo();               // chama o método da rota
