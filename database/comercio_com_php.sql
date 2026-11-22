@@ -40,6 +40,7 @@ CREATE TABLE pedidos (
     valor_unitario FLOAT NOT NULL,
     valor_total FLOAT NOT NULL,
     data_solicitacao DATETIME NOT NULL,
+    status ENUM('pendente', 'cancelada') NOT NULL DEFAULT 'pendente',
 
     FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
     FOREIGN KEY (item_id) REFERENCES roupas(id)
