@@ -19,15 +19,15 @@ function paginaNaoEncontrada(): void
 }
 
 $rotas = [
-    'listar'     => [ProdutosController::class, 'listar'],
-    'filtrar'     => [ProdutosController::class, 'filtrar'],
+    'listar'       => [ProdutosController::class, 'listar'],
+    'filtrar'      => [ProdutosController::class, 'filtrar'],
     'detalhes'     => [ProdutosController::class, 'detalhes'],
     'minhas_solicitacoes'  => [SolicitacaoController::class, 'listar'],
     'criar_solicitacao'    => [SolicitacaoController::class, 'criar'],
     'cancelar_solicitacao' => [SolicitacaoController::class, 'cancelar'],
-    // 'adicionar'  => [ProdutosController::class, 'adicionar'],
-    // 'alternar'   => [ProdutosController::class, 'alternar'],
     'login'      => [AuthController::class, 'login'],
+    'cadastro'   => [AuthController::class, 'cadastro'],
+    'registrar' => [AuthController::class, 'registrar'],
     'autenticar' => [AuthController::class, 'autenticar'],
     'sair'       => [AuthController::class, 'logout'],
 ];

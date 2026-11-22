@@ -15,4 +15,22 @@ class UsuarioModel extends Model
         }
         return false;
     }
+
+    public function registrar(string $nome, string $email, string $senha): bool
+    {
+        // Verifica se o e-mail já está registrado
+        $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM usuarios WHERE email = :email");
+        $stmt->execute(['email' => $email]);
+        if ($stmt->fetchColumn() > 0) {
+            return false; // E-mail já registrado
+        }
+
+        // Insere o novo usuário
+        $stmt = $this->pdo->prepare("INSERT INTO usuarios (nome, email, senha) VALUES (:nome, :email, :senha)");
+        return $stmt->execute([
+            'nome' => $nome,
+            'email' => $email,
+            'senha' => password_hash($senha, PASSWORD_DEFAULT)
+        ]);
+    }
 }
