@@ -30,6 +30,12 @@ $rotas = [
     'registrar' => [AuthController::class, 'registrar'],
     'autenticar' => [AuthController::class, 'autenticar'],
     'sair'       => [AuthController::class, 'logout'],
+    'admin_produtos'  => [AdminProdutosController::class, 'listar'],
+    'admin_novo'      => [AdminProdutosController::class, 'novo'],
+    'admin_salvar'    => [AdminProdutosController::class, 'salvar'],
+    'admin_editar'    => [AdminProdutosController::class, 'editar'],
+    'admin_atualizar' => [AdminProdutosController::class, 'atualizar'],
+    'admin_excluir'   => [AdminProdutosController::class, 'excluir'],
 ];
 
 $acao = $_GET['acao'] ?? 'listar';

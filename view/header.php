@@ -30,6 +30,9 @@
                 </form>
 
                 <div class="d-flex align-items-center gap-3">
+                    <?php if (($_SESSION['usuario_perfil'] ?? '') === 'admin'): ?>
+                        <a href="index.php?acao=admin_produtos" class="btn btn-sm btn-light">Painel admin</a>
+                    <?php endif; ?>
                     <img src="img/do-utilizador.png">
                     <a href="index.php?acao=minhas_solicitacoes" title="Minhas solicitações" aria-label="Minhas solicitações">
                         <img src="img/carrinho-de-compras.png" alt="Carrinho">

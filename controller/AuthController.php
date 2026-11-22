@@ -83,8 +83,10 @@ class AuthController extends Controller
                     $_SESSION['usuario_logado'] = true;
                     $_SESSION['usuario_id'] = $usuario['id'];
                     $_SESSION['usuario_nome'] = $usuario['nome'];
+                    $_SESSION['usuario_perfil'] = $usuario['perfil'];
 
-                    $this->redirecionar('listar');
+                    // admin cai direto no painel; cliente comum vê a loja
+                    $this->redirecionar($usuario['perfil'] === 'admin' ? 'admin_produtos' : 'listar');
                 }
             } catch (PDOException $e) {
                 error_log($e->getMessage());

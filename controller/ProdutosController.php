@@ -6,7 +6,7 @@ class ProdutosController extends Controller{
 
     public function __construct(PDO $pdo)
     {
-        $this->produtosModel = new produtosModel($pdo);
+        $this->produtosModel = new ProdutosModel($pdo);
     }
 
 

@@ -49,7 +49,8 @@ CREATE TABLE pedidos (
 
 INSERT INTO usuarios (id, nome, perfil, email, senha) VALUES
 (1, 'Ana Souza', 'admin', 'ana@teste.com', '$2y$12$ufHBTIkhALEKLcNYYQSVa.0zqGnk3JycriUDbOB7PjFmd6YKTIGFO'),
-(2, 'Bruno Lima', 'comum', 'bruno@teste.com', '$2y$12$/tTRhBWYOLh8ODzZven5VOU8Pf.z6HVZ2b3WQRjSI.MwC30fEV66a');
+(2, 'Bruno Lima', 'comum', 'bruno@teste.com', '$2y$12$/tTRhBWYOLh8ODzZven5VOU8Pf.z6HVZ2b3WQRjSI.MwC30fEV66a'),
+(3, 'Diego Bié', 'comum', 'diego@teste.com', '$2y$12$/tTRhBWYOLh8ODzZven5VOU8Pf.z6HVZ2b3WQRjSI.MwC30fEV66a');
 
 INSERT INTO roupas 
 (nome, categoria, valor, estoque, descricao, imagem)

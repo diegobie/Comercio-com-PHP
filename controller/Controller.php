@@ -17,4 +17,13 @@ abstract class Controller{
             $this->redirecionar('login');
         }
     }
+
+    // Só deixa passar quem está logado E tem perfil 'admin'.
+    protected function exigirAdmin(): void{
+        $this->exigirLogin();
+
+        if (($_SESSION['usuario_perfil'] ?? '') !== 'admin') {
+            $this->redirecionar('listar');
+        }
+    }
 }
