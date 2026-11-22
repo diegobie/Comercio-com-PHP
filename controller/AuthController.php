@@ -1,5 +1,5 @@
 <?php
-class AuthController
+class AuthController extends Controller
 {
     private UsuarioModel $usuarioModel;
 
@@ -12,22 +12,18 @@ class AuthController
     public function login(): void
     {
         if (($_SESSION['usuario_logado'] ?? false) === true) {
-            header("Location: index.php?acao=listar");
-            exit;
+            $this->redirecionar('listar');
         }
 
         $erro = $_SESSION['erro_login'] ?? '';
         unset($_SESSION['erro_login']);
-
-        require __DIR__ . '/../view/login_view.php';
+         $this->render('login_view', ['erro' => $erro]);
     }
 
     // era controller/autenticar.php
-    public function autenticar(): void
-    {
+    public function autenticar(): void {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header("Location: index.php?acao=login");
-            exit;
+            $this->redirecionar('login');
         }
 
         $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
@@ -45,8 +41,7 @@ class AuthController
                     $_SESSION['usuario_id'] = $usuario['id'];
                     $_SESSION['usuario_nome'] = $usuario['nome'];
 
-                    header("Location: index.php?acao=listar");
-                    exit;
+                    $this->redirecionar('listar');
                 }
             } catch (PDOException $e) {
                 error_log($e->getMessage());
@@ -54,17 +49,14 @@ class AuthController
         }
 
         $_SESSION['erro_login'] = "E-mail ou senha incorretos.";
-        header("Location: index.php?acao=login");
-        exit;
+        $this->redirecionar('login');
     }
 
     // era controller/logout.php
-    public function logout(): void
-    {
+    public function logout(): void{
         $_SESSION = [];
         session_destroy();
-        header("Location: index.php?acao=login");
-        exit;
+        $this->redirecionar('login');
     }
 
 }
