@@ -78,25 +78,23 @@ class ProdutosController extends Controller{
 
         $erros   = $_SESSION['erros_produtos']   ?? [];
         $sucesso = $_SESSION['sucesso_produtos'] ?? '';
-        $dados   = $_SESSION['dados_livro']    ?? [];
+        $dados   = $_SESSION['dados_livro']      ?? [];
         unset($_SESSION['erros_produtos'], $_SESSION['sucesso_produtos'], $_SESSION['dados_livro']);
 
         $produto = [];
         try {
-            $produto = $this->produtosModel->getProduto($_GET['id_produto']);
+            $produto = $this->produtosModel->getProduto((int) $_GET['id_produto']);
         } catch (PDOException $e) {
             error_log($e->getMessage());
             $erros[] = "Não foi possível carregar detalhes do produto.";
         }
 
-
         $this->render('detalhes_view', [
             'nome'    => $_SESSION['usuario_nome'],
-            'produto'  => $produto,
+            'produto' => $produto,
             'erros'   => $erros,
             'sucesso' => $sucesso,
             'dados'   => $dados
         ]);
     }
-    
 }

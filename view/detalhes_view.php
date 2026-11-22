@@ -13,6 +13,21 @@
                 </ol>
             </nav>
 
+            <?php if (!empty($sucesso)): ?>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <?= htmlspecialchars($sucesso, ENT_QUOTES, 'UTF-8') ?>
+                    <a href="index.php?acao=minhas_solicitacoes" class="alert-link ms-1">Ver solicitações</a>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                </div>
+            <?php endif; ?>
+
+            <?php foreach (($erros ?? []) as $erro): ?>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <?= htmlspecialchars($erro, ENT_QUOTES, 'UTF-8') ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                </div>
+            <?php endforeach; ?>
+
             <h1 class="fw-bold"><?=htmlspecialchars($produto['nome']); ?></h1>
             <h3 class="valor">R$ <?=number_format($produto['valor'], 2, ',', '.'); ?></h3>
             <p class="mt-4 text-muted"><?= htmlspecialchars($produto['descricao']) ; ?></p>
@@ -21,17 +36,10 @@
                 <div class="card shadow p-4">
                     <h2 class="h4 mb-4">Finalizar Compra</h2>
 
-                    <form action="confirmacao.php" method="post">
-                        <input type="hidden" name="produto" value="<?= htmlspecialchars($produto['nome']) ?>">
-                        <input type="hidden" name="valor" value="<?= $produto['valor'] ?>">
+                    <form action="index.php?acao=criar_solicitacao" method="post">
+                        <input type="hidden" name="item_id" value="<?= (int) $produto['id'] ?>">
+                        <input type="hidden" name="origem" value="detalhes">
 
-                        <div class="mb-3">
-                            <label class="form-label" for="nome_input">Nome completo:</label>
-                            <input type="text" id="nome_input" name="nome" required maxlength="80" class="form-control shadow-sm" <?php if($produto['estoque']==0):
-                            ?>
-                            disabled
-                            <?php endif?>>
-                        </div>
                         <div class="mb-3">
                             <label class="form-label" for="quantidade_input">Quantidade:</label>
                             <input type="number" id="quantidade_input" name="quantidade" required min="1" max="<?=$produto['estoque']?>" class="form-control shadow-sm" <?php if($produto['estoque']==0):

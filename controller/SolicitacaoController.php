@@ -54,9 +54,16 @@ class SolicitacaoController
         $item_id = filter_input(INPUT_POST, 'item_id', FILTER_VALIDATE_INT);
         $quantidade = filter_input(INPUT_POST, 'quantidade', FILTER_VALIDATE_INT);
 
+        // Quando o pedido vem da tela de detalhes, voltamos para ela com a mensagem.
+        $veioDosDetalhes = ($_POST['origem'] ?? '') === 'detalhes' && $item_id;
+        $destino = $veioDosDetalhes
+            ? "index.php?acao=detalhes&id_produto=" . (int) $item_id
+            : "index.php?acao=minhas_solicitacoes";
+
         if (!$item_id || !$quantidade || $quantidade < 1) {
             $_SESSION['erro_solicitacao'] = 'Selecione um produto e informe uma quantidade válida.';
-            header("Location: index.php?acao=minhas_solicitacoes");
+            $_SESSION['erros_produtos'] = [$_SESSION['erro_solicitacao']];
+            header("Location: " . $destino);
             exit;
         }
 
@@ -69,15 +76,25 @@ class SolicitacaoController
 
             if ($resultado['sucesso']) {
                 $_SESSION['sucesso_solicitacao'] = $resultado['mensagem'];
+                $_SESSION['sucesso_produtos'] = 'Produto adicionado ao carrinho com sucesso!';
             } else {
                 $_SESSION['erro_solicitacao'] = $resultado['mensagem'];
+                $_SESSION['erros_produtos'] = [$resultado['mensagem']];
             }
         } catch (PDOException $e) {
             error_log($e->getMessage());
             $_SESSION['erro_solicitacao'] = 'Não foi possível registrar a solicitação.';
+            $_SESSION['erros_produtos'] = [$_SESSION['erro_solicitacao']];
         }
 
-        header("Location: index.php?acao=minhas_solicitacoes");
+        // As mensagens ficam só na sessão da tela que vai exibi-las.
+        if ($veioDosDetalhes) {
+            unset($_SESSION['sucesso_solicitacao'], $_SESSION['erro_solicitacao']);
+        } else {
+            unset($_SESSION['sucesso_produtos'], $_SESSION['erros_produtos']);
+        }
+
+        header("Location: " . $destino);
         exit;
     }
 

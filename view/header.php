@@ -30,7 +30,9 @@
 
                 <div class="d-flex align-items-center gap-3">
                     <img src="img/do-utilizador.png">
-                    <img src="img/carrinho-de-compras.png">
+                    <a href="index.php?acao=minhas_solicitacoes" title="Minhas solicitações" aria-label="Minhas solicitações">
+                        <img src="img/carrinho-de-compras.png" alt="Carrinho">
+                    </a>
                 </div>
 
             </div>
