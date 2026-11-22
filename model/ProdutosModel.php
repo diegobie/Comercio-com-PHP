@@ -13,11 +13,11 @@ class ProdutosModel extends Model
     public function filtrar(string $categoria): array
     {
          $sql = "SELECT * FROM roupas 
-                WHERE categoria= :categoria
+                WHERE LOWER(categoria) LIKE LOWER(:categoria)
                 ORDER BY estoque DESC";
 
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute(['categoria' => $categoria]);
+        $stmt->execute(['categoria' => '%' . trim($categoria) . '%']);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 

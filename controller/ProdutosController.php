@@ -52,7 +52,10 @@ class ProdutosController extends Controller{
 
         $produtos = [];
         try {
-            $produtos = $this->produtosModel->filtrar($_GET['categoria']);
+            $categoriaBusca = trim($_GET['categoria'] ?? '');
+            $produtos = $categoriaBusca === ''
+                ? $this->produtosModel->listar()
+                : $this->produtosModel->filtrar($categoriaBusca);
         } catch (PDOException $e) {
             error_log($e->getMessage());
             $erros[] = "Não foi possível carregar a lista de produtos filtrados.";
@@ -73,28 +76,49 @@ class ProdutosController extends Controller{
     }
 
     public function detalhes(): void
-    {
-        $this->exigirLogin();
+{
+    $this->exigirLogin();
 
-        $erros   = $_SESSION['erros_produtos']   ?? [];
-        $sucesso = $_SESSION['sucesso_produtos'] ?? '';
-        $dados   = $_SESSION['dados_livro']      ?? [];
-        unset($_SESSION['erros_produtos'], $_SESSION['sucesso_produtos'], $_SESSION['dados_livro']);
+    $erros   = $_SESSION['erros_produtos'] ?? [];
+    $sucesso = $_SESSION['sucesso_produtos'] ?? '';
+    $dados   = $_SESSION['dados_livro'] ?? [];
 
-        $produto = [];
-        try {
-            $produto = $this->produtosModel->getProduto((int) $_GET['id_produto']);
-        } catch (PDOException $e) {
-            error_log($e->getMessage());
-            $erros[] = "Não foi possível carregar detalhes do produto.";
+    unset(
+        $_SESSION['erros_produtos'],
+        $_SESSION['sucesso_produtos'],
+        $_SESSION['dados_livro']
+    );
+
+    // Valida o ID recebido
+    $id = filter_input(INPUT_GET, 'id_produto', FILTER_VALIDATE_INT);
+
+    if ($id === false || $id === null || $id <= 0) {
+        header("Location: index.php?acao=listar");
+        exit;
+    }
+
+    try {
+        // Busca utilizando o ID validado
+        $produto = $this->produtosModel->getProduto($id);
+
+        if (!$produto) {
+            header("Location: index.php?acao=listar");
+            exit;
         }
 
-        $this->render('detalhes_view', [
-            'nome'    => $_SESSION['usuario_nome'],
-            'produto' => $produto,
-            'erros'   => $erros,
-            'sucesso' => $sucesso,
-            'dados'   => $dados
-        ]);
+    } catch (PDOException $e) {
+        error_log($e->getMessage());
+
+        $erros[] = "Não foi possível carregar detalhes do produto.";
+        $produto = [];
     }
+
+    $this->render('detalhes_view', [
+        'nome'    => $_SESSION['usuario_nome'],
+        'produto' => $produto,
+        'erros'   => $erros,
+        'sucesso' => $sucesso,
+        'dados'   => $dados
+    ]);
+}
 }

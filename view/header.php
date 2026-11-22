@@ -22,6 +22,7 @@
                 </div>
                 
                 <form method="GET" action="index.php" class="d-flex">
+                    <input type="hidden" name="acao" value="filtrar">
                     <input class="form-control me-2" type="search" name="categoria" placeholder="Digite categoria" style="width: 300px;">
                     <button class="btn btn btn-outline-light" type="submit"> 
                         <img src="img/lupa-de-detetive.png">

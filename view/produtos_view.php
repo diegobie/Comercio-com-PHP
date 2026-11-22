@@ -82,7 +82,7 @@
 
                     <p class="text-muted mb-4"> Não encontramos produtos para essa categoria no momento.</p>
 
-                    <a href="index.php?categoria=tudo" class="btn-custom rounded-pill">
+                    <a href="index.php?acao=listar" class="btn-custom rounded-pill">
                         Ver todos os produtos
                     </a>
 
