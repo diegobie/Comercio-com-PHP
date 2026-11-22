@@ -1,7 +1,7 @@
 <?php
 $host     = 'localhost';
 $port     = 3306;          // XAMPP: 3306 | MAMP: 8889
-$dbname   = 'db_web2';
+$dbname   = 'comercio_com_php';
 $username = 'root';
 $password = '';            // XAMPP: vazia | MAMP: 'root'
 
