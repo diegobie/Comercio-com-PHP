@@ -1,5 +1,3 @@
-<?php require_once __DIR__ . '/../database/dados.php';  ?>
-
 <?php require('header.php'); ?>
 
     <div class="container">
@@ -9,25 +7,63 @@
         <!-- Array para 3/6 categorias -->
         <div class="row g-4">
 
-            <?php foreach ($categorias as $categoria) { ?>
                 <div class="col-6 col-md-4 col-lg-2 text-center">
 
-                    <a href="index.php?categoria=<?= $categoria['id'] ?>" class="text-decoration-none text-dark">
-                        <div class="card border-0 shadow-sm">
+                    <form action="index.php" method="GET">
 
-                            <div class="card-body">
-                                <img class="rounded-circle img-fluid mb-3"
-                                    src="img/categorias.jpeg" alt="<?= $categoria['nome']; ?>"
-                                    width="120" height="120"
-                                >
-                                <h6><strong><?= $categoria['nome'] ?></strong> </h6>
+                        <input type="hidden" name="acao" value="listar">
+
+                        <button type="submit" class="border-0 bg-transparent w-100 p-0">
+
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body">
+
+                                    <img class="rounded-circle img-fluid mb-3"
+                                        src="img/categorias.jpeg"
+                                        alt="todos"
+                                        width="120" height="120">
+
+                                    <h6 class="text-dark">
+                                        <strong>todos</strong>
+                                    </h6>
+
+                                </div>
                             </div>
 
-                        </div>
-                    </a>
+                        </button>
+                    </form>
 
                 </div>
 
+            <?php foreach ($categorias as $categoria) { ?>
+                <div class="col-6 col-md-4 col-lg-2 text-center">
+
+                    <form action="index.php" method="GET">
+
+                        <input type="hidden" name="acao" value="filtrar">
+                        <input type="hidden" name="categoria" value="<?= htmlspecialchars($categoria) ?>">
+
+                        <button type="submit" class="border-0 bg-transparent w-100 p-0">
+
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body">
+
+                                    <img class="rounded-circle img-fluid mb-3"
+                                        src="img/categorias.jpeg"
+                                        alt="<?= htmlspecialchars($categoria) ?>"
+                                        width="120" height="120">
+
+                                    <h6 class="text-dark">
+                                        <strong><?= htmlspecialchars($categoria) ?></strong>
+                                    </h6>
+
+                                </div>
+                            </div>
+
+                        </button>
+                    </form>
+
+                </div>
             <?php } ?>
 
         </div>

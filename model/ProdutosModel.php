@@ -10,14 +10,23 @@ class ProdutosModel extends Model
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function listarCategoria(string $categoria): array
+    public function filtrar(string $categoria): array
     {
          $sql = "SELECT id, nome, valor, estoque, imagem
                 FROM roupas
-                WHERE id= :usuario_id AND categoria= :categoria";
+                WHERE categoria= :categoria";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute(['categoria' => $categoria]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function getCategorias(): array
+    {
+        $sql = "SELECT DISTINCT categoria FROM roupas";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
 }
