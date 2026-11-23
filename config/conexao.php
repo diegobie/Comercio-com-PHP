@@ -1,9 +1,9 @@
 <?php
-$host     = 'localhost';
+$host     = 'sql110.infinityfree.com';
 $port     = 3306;          // XAMPP: 3306 | MAMP: 8889
-$dbname   = 'comercio_com_php';
-$username = 'root';
-$password = '';            // XAMPP: vazia | MAMP: 'root'
+$dbname   = 'if0_43508538_comercio_com_php';
+$username = 'if0_43508538';
+$password = 'diluso123';            // XAMPP: vazia | MAMP: 'root'
 
 try {
     $pdo = new PDO("mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4", $username, $password);

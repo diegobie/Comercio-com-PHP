@@ -6,12 +6,7 @@
 
 SET NAMES utf8mb4;
 
-DROP DATABASE IF EXISTS comercio_com_php;
-CREATE DATABASE comercio_com_php
-    DEFAULT CHARACTER SET utf8mb4
-    DEFAULT COLLATE utf8mb4_general_ci;
 
-USE comercio_com_php;
 
 
 CREATE TABLE usuarios (
