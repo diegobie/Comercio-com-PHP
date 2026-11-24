@@ -1,5 +1,5 @@
 <?php
-class SolicitacaoController
+class SolicitacaoController extends Controller
 {
     private SolicitacaoModel $solicitacaoModel;
 
@@ -8,14 +8,6 @@ class SolicitacaoController
         $this->solicitacaoModel = new SolicitacaoModel($pdo);
     }
 
-    // Verifica se existe um usuário autenticado.
-    private function exigirLogin(): void
-    {
-        if (($_SESSION['usuario_logado'] ?? false) !== true) {
-            header("Location: index.php?acao=login");
-            exit;
-        }
-    }
 
     // Exibe o formulário e as solicitações do cliente logado.
     public function listar(): void
@@ -47,8 +39,7 @@ class SolicitacaoController
         $this->exigirLogin();
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header("Location: index.php?acao=minhas_solicitacoes");
-            exit;
+            $this->redirecionar('minhas_solicitacoes');
         }
 
         $item_id = filter_input(INPUT_POST, 'item_id', FILTER_VALIDATE_INT);
@@ -57,14 +48,13 @@ class SolicitacaoController
         // Quando o pedido vem da tela de detalhes, voltamos para ela com a mensagem.
         $veioDosDetalhes = ($_POST['origem'] ?? '') === 'detalhes' && $item_id;
         $destino = $veioDosDetalhes
-            ? "index.php?acao=detalhes&id_produto=" . (int) $item_id
-            : "index.php?acao=minhas_solicitacoes";
+            ? "detalhes&id_produto=" . (int) $item_id
+            : "minhas_solicitacoes";
 
         if (!$item_id || !$quantidade || $quantidade < 1) {
             $_SESSION['erro_solicitacao'] = 'Selecione um produto e informe uma quantidade válida.';
             $_SESSION['erros_produtos'] = [$_SESSION['erro_solicitacao']];
-            header("Location: " . $destino);
-            exit;
+            $this->redirecionar($destino);
         }
 
         try {
@@ -94,8 +84,7 @@ class SolicitacaoController
             unset($_SESSION['sucesso_produtos'], $_SESSION['erros_produtos']);
         }
 
-        header("Location: " . $destino);
-        exit;
+        $this->redirecionar($destino);
     }
 
     // O Model também verifica o usuario_id, impedindo cancelamento de terceiros.
@@ -104,8 +93,7 @@ class SolicitacaoController
         $this->exigirLogin();
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header("Location: index.php?acao=minhas_solicitacoes");
-            exit;
+            $this->redirecionar('minhas_solicitacoes');
         }
 
         $solicitacao_id = filter_input(INPUT_POST, 'solicitacao_id', FILTER_VALIDATE_INT);
@@ -129,8 +117,6 @@ class SolicitacaoController
                 $_SESSION['erro_solicitacao'] = 'Ocorreu um erro ao cancelar a solicitação.';
             }
         }
-
-        header("Location: index.php?acao=minhas_solicitacoes");
-        exit;
+        $this->redirecionar('minhas_solicitacoes');
     }
 }

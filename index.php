@@ -15,7 +15,10 @@ spl_autoload_register(function (string $classe): void {
 function paginaNaoEncontrada(): void
 {
     http_response_code(404);
-    echo "Página não encontrada.";
+    echo "<h1>404</h1>";
+    echo "<p>Not found in the system.</p>";
+    echo "<h1>404</h1>";
+    echo "<p>The new era</p>";
 }
 
 $rotas = [
@@ -27,7 +30,7 @@ $rotas = [
     'cancelar_solicitacao' => [SolicitacaoController::class, 'cancelar'],
     'login'      => [AuthController::class, 'login'],
     'cadastro'   => [AuthController::class, 'cadastro'],
-    'registrar' => [AuthController::class, 'registrar'],
+    'registrar'  => [AuthController::class, 'registrar'],
     'autenticar' => [AuthController::class, 'autenticar'],
     'sair'       => [AuthController::class, 'logout'],
     'admin_produtos'  => [AdminProdutosController::class, 'listar'],
